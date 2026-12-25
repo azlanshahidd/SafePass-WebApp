@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign in — SafePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="shield-grad" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#4f7bff"/>
+            <stop offset="0.55" stop-color="#8b5cf6"/>
+            <stop offset="1" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#shield-grad)"/>
+        <path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      SafePass
+    </a>
+    <div class="nav-actions">
+      <a href="/signup" class="btn btn-electric">Sign Up</a>
+    </div>
+  </div>
+</nav>
+
+<main class="auth-shell">
+  <div class="auth-card">
+
+    <!-- Step 1: password -->
+    <div id="password-step">
+      <h1>Sign in</h1>
+      <p class="sub">Use your SafePass email and password — never your storage provider's.</p>
+      <div id="alert-password" class="form-alert"></div>
+      <form id="password-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="password" name="password" autocomplete="current-password" required />
+            <button type="button" class="eye-btn" aria-label="Toggle visibility" data-target="password"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-electric btn-block">Continue</button>
+      </form>
+      <p class="auth-switch">New here? <a href="/signup">Create an account</a></p>
+    </div>
+
+    <!-- Step 2: one-time code (hidden until password step succeeds and requires it) -->
+    <div id="otp-step" style="display:none;">
+      <h1>Enter your code</h1>
+      <p class="sub">We emailed a 6-character code to confirm this device. It expires shortly, so check your inbox now.</p>
+      <div id="alert-otp" class="form-alert"></div>
+      <form id="otp-form">
+        <div class="otp-tumblers" id="otp-tumblers">
+          <input maxlength="1" inputmode="text" aria-label="Code character 1" />
+          <input maxlength="1" inputmode="text" aria-label="Code character 2" />
+          <input maxlength="1" inputmode="text" aria-label="Code character 3" />
+          <input maxlength="1" inputmode="text" aria-label="Code character 4" />
+          <input maxlength="1" inputmode="text" aria-label="Code character 5" />
+          <input maxlength="1" inputmode="text" aria-label="Code character 6" />
+        </div>
+        <label class="trust-check">
+          <input type="checkbox" id="trust-device" />
+          <span>Trust this device for 30 days, so I don't need a code here next time.</span>
+        </label>
+        <button type="submit" class="btn btn-electric btn-block">Verify and sign in</button>
+      </form>
+      <p class="otp-meta">
+        Didn't get it? <button id="resend-btn" type="button">Resend code</button>
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/signin.js"></script>
+<script src="/js/pageTransitions.js"></script>
+<script>
+  document.querySelectorAll('.eye-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.getAttribute('data-target'));
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.innerHTML = isHidden
+        ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    });
+  });
+</script>
+</body>
+</html>

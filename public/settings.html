@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings — SafePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css" />
+<link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+
+<!-- Mobile nav bar -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="/" class="mobile-nav-brand">
+    <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mg" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#mg)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    SafePass
+  </a>
+  <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Open menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</div>
+
+<!-- Mobile drawer overlay -->
+<div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+
+<!-- Mobile drawer -->
+<div class="mobile-drawer" id="mobile-drawer">
+  <div class="mobile-drawer-header">
+    <a href="/" class="mobile-drawer-brand">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dg" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#dg)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SafePass
+    </a>
+    <button class="mobile-drawer-close" id="mobile-drawer-close">&times;</button>
+  </div>
+  <div class="mobile-drawer-label">Settings</div>
+  <button class="mobile-drawer-btn active" data-panel="storage" id="drawer-btn-storage">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5" rx="9" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 5v5c0 1.657 4.03 3 9 3s9-1.343 9-3V5" stroke="currentColor" stroke-width="1.8"/><path d="M3 10v5c0 1.657 4.03 3 9 3s9-1.343 9-3v-5" stroke="currentColor" stroke-width="1.8"/><path d="M3 15v4c0 1.657 4.03 3 9 3s9-1.343 9-3v-4" stroke="currentColor" stroke-width="1.8"/></svg>
+    Connected storage
+  </button>
+  <button class="mobile-drawer-btn" data-panel="devices" id="drawer-btn-devices">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Trusted devices
+  </button>
+  <button class="mobile-drawer-btn" data-panel="log" id="drawer-btn-log">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.8"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="1.8"/><line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Security log
+  </button>
+  <button class="mobile-drawer-btn" data-panel="password" id="drawer-btn-password">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Change password
+  </button>
+  <hr class="mobile-drawer-divider">
+  <div class="mobile-drawer-label">Actions</div>
+  <a href="/app" class="mobile-drawer-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to files
+  </a>
+  <button class="mobile-drawer-btn mobile-drawer-signout js-signout" id="drawer-signout-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Sign out
+  </button>
+</div>
+
+<div class="app-shell settings-shell">
+
+  <!-- Sidebar: brand + settings nav + back link -->
+  <aside class="app-sidebar">
+    <a href="/" class="brand"><svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shield-grad" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#shield-grad)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SafePass</a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Settings</div>
+      <ul class="settings-nav-list" id="settings-nav-list">
+        <li>
+          <button class="settings-nav-btn active" data-panel="storage">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5" rx="9" ry="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 5v5c0 1.657 4.03 3 9 3s9-1.343 9-3V5" stroke="currentColor" stroke-width="1.8"/><path d="M3 10v5c0 1.657 4.03 3 9 3s9-1.343 9-3v-5" stroke="currentColor" stroke-width="1.8"/><path d="M3 15v4c0 1.657 4.03 3 9 3s9-1.343 9-3v-4" stroke="currentColor" stroke-width="1.8"/></svg>
+            Connected storage
+          </button>
+        </li>
+        <li>
+          <button class="settings-nav-btn" data-panel="devices">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Trusted devices
+          </button>
+        </li>
+        <li>
+          <button class="settings-nav-btn" data-panel="log">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.8"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="1.8"/><line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Security log
+          </button>
+        </li>
+        <li>
+          <button class="settings-nav-btn" data-panel="password">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Change password
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer" style="display:none;">
+      <a href="/app" class="topbar-btn" style="justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to files
+      </a>
+      <button class="topbar-btn topbar-btn--signout" style="justify-content:center; width:100%;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Sign out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Content panels -->
+  <main class="app-main settings-content">
+    <div class="app-topbar">
+      <div style="flex:1;"></div>
+      <div class="topbar-actions">
+        <a href="/app" class="topbar-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12l7-7M5 12l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back to files
+        </a>
+        <button id="settings-signout-btn" class="topbar-btn topbar-btn--signout js-signout">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Sign out
+        </button>
+      </div>
+    </div>
+
+    <!-- Connected storage -->
+    <section class="settings-panel" id="panel-storage">
+      <div class="settings-panel-header">
+        <h1>Connected storage</h1>
+        <p>Connect or disconnect Google Drive, Dropbox, and pCloud. Each connection is made through that provider's own login page.</p>
+      </div>
+      <div class="settings-section">
+        <div id="providers-list"></div>
+      </div>
+    </section>
+
+    <!-- Trusted devices -->
+    <section class="settings-panel" id="panel-devices" style="display:none;">
+      <div class="settings-panel-header">
+        <h1>Trusted devices</h1>
+        <p>Devices you've chosen to skip the one-time code on for 30 days. Revoke any device you no longer recognize.</p>
+      </div>
+      <div class="settings-section">
+        <div id="devices-list"></div>
+        <button class="btn btn-danger" id="revoke-all-btn" style="margin-top:18px;">Revoke all trusted devices</button>
+      </div>
+    </section>
+
+    <!-- Security log -->
+    <section class="settings-panel" id="panel-log" style="display:none;">
+      <div class="settings-panel-header">
+        <h1>Security log</h1>
+        <p>A record of sign-ins, trusted devices, and connection changes on your account.</p>
+      </div>
+      <div class="settings-section">
+        <div id="log-list"></div>
+      </div>
+    </section>
+
+    <!-- Change password -->
+    <section class="settings-panel" id="panel-password" style="display:none;">
+      <div class="settings-panel-header">
+        <h1>Change password</h1>
+        <p>Choose a strong password that's at least 10 characters.</p>
+      </div>
+      <div class="settings-section">
+        <div id="password-alert" class="form-alert"></div>
+        <form id="password-form">
+          <div class="field">
+            <label for="current-password">Current password</label>
+            <div class="input-wrap">
+              <input type="password" id="current-password" autocomplete="current-password" required />
+              <button type="button" class="eye-btn" aria-label="Toggle visibility" data-target="current-password"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="new-password">New password</label>
+            <div class="input-wrap">
+              <input type="password" id="new-password" autocomplete="new-password" minlength="10" required />
+              <button type="button" class="eye-btn" aria-label="Toggle visibility" data-target="new-password"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirm-password">Re-enter new password</label>
+            <div class="input-wrap">
+              <input type="password" id="confirm-password" autocomplete="new-password" minlength="10" required />
+              <button type="button" class="eye-btn" aria-label="Toggle visibility" data-target="confirm-password"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-verdigris">Update password</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/providerLogos.js"></script>
+<script src="/js/settings.js"></script>
+<script>
+  const drawer = document.getElementById('mobile-drawer');
+  const overlay = document.getElementById('mobile-drawer-overlay');
+
+  function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+  document.getElementById('mobile-hamburger').addEventListener('click', () => {
+    drawer.classList.add('open'); overlay.classList.add('open');
+  });
+  document.getElementById('mobile-drawer-close').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  drawer.querySelectorAll('[data-panel]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      drawer.querySelectorAll('[data-panel]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      showPanel(btn.getAttribute('data-panel'));
+      closeDrawer();
+    });
+  });
+
+  document.getElementById('settings-nav-list').addEventListener('click', () => {
+    const active = document.querySelector('.settings-nav-btn.active');
+    if (active) {
+      const p = active.getAttribute('data-panel');
+      drawer.querySelectorAll('[data-panel]').forEach(b => b.classList.toggle('active', b.getAttribute('data-panel') === p));
+    }
+  });
+</script>
+<script src="/js/pageTransitions.js"></script>
+</body>
+</html>

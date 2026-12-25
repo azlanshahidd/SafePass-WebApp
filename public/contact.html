@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — SafePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css" />
+<style>
+  .contact-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: var(--sp-9) var(--sp-6) var(--sp-10);
+  }
+  .contact-shell h1 { font-size: clamp(28px, 4vw, 42px); margin-bottom: var(--sp-2); }
+  .contact-shell .lede { font-size: 16px; color: var(--text-dim); max-width: 52ch; margin-bottom: var(--sp-8); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+    align-items: start;
+  }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  /* Contact form card */
+  .contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: var(--sp-6);
+  }
+  .contact-card h2 { font-size: 17px; font-weight: 700; margin-bottom: var(--sp-5); }
+  .contact-card textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-2);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    font-size: 14.5px;
+    font-family: var(--font);
+    resize: vertical;
+    transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  }
+  .contact-card textarea::placeholder { color: var(--text-faint); }
+  .contact-card textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+  #contact-alert { margin-bottom: var(--sp-4); }
+
+  /* Info cards */
+  .info-stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5) var(--sp-6);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-4);
+  }
+  .info-card-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--accent-dim);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent-bright);
+  }
+  .info-card h3 { font-size: 15px; font-weight: 700; margin-bottom: var(--sp-1); }
+  .info-card p { font-size: 13.5px; color: var(--text-dim); margin: 0; }
+  .info-card a { color: var(--accent-bright); text-decoration: none; }
+  .info-card a:hover { text-decoration: underline; }
+
+  .response-note {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-faint);
+    margin-top: var(--sp-3);
+  }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shield-grad" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#shield-grad)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SafePass
+    </a>
+  </div>
+</nav>
+
+<div class="contact-shell">
+  <h1>Get in touch</h1>
+  <p class="lede">Have a question, found a bug, or just want to say hello? We read every message and typically respond within one business day.</p>
+
+  <div class="contact-grid">
+
+    <!-- Left: form -->
+    <div class="contact-card">
+      <h2>Send us a message</h2>
+      <div id="contact-alert" class="form-alert"></div>
+      <form id="contact-form">
+        <div class="field">
+          <label for="contact-name">Your name</label>
+          <input type="text" id="contact-name" placeholder="Jane Smith" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="contact-email">Email address</label>
+          <input type="email" id="contact-email" placeholder="jane@example.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="contact-subject">Subject</label>
+          <select id="contact-subject" style="width:100%; height:44px; padding:0 var(--sp-4); border-radius:var(--radius-sm); border:1px solid var(--line-2); background:rgba(255,255,255,0.03); color:var(--text); font-size:14.5px; font-family:var(--font); appearance:none; cursor:pointer;">
+            <option value="general">General question</option>
+            <option value="bug">Bug report</option>
+            <option value="feature">Feature request</option>
+            <option value="billing">Billing</option>
+            <option value="security">Security concern</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" placeholder="Tell us what's on your mind…" required minlength="20"></textarea>
+        </div>
+        <button type="submit" class="btn btn-electric btn-block">Send message</button>
+        <p class="response-note">We aim to respond within 1 business day.</p>
+      </form>
+    </div>
+
+    <!-- Right: info -->
+    <div class="info-stack">
+
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <h3>Email us directly</h3>
+          <p>For general enquiries: <a href="mailto:hello@SafePass.app">hello@SafePass.app</a><br/>
+          For security issues: <a href="mailto:security@SafePass.app">security@SafePass.app</a><br/>
+          For legal matters: <a href="mailto:legal@SafePass.app">legal@SafePass.app</a></p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h3>Response times</h3>
+          <p>General support: within 1 business day.<br/>
+          Security disclosures: within 24 hours.<br/>
+          Feature requests: we review weekly.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <h3>Report a security issue</h3>
+          <p>Found a vulnerability? Please disclose it responsibly to <a href="mailto:security@SafePass.app">security@SafePass.app</a> before publishing. We take all reports seriously and will acknowledge receipt within 24 hours.</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div>
+          <h3>Frequently asked questions</h3>
+          <p>Before reaching out, check our <a href="/#faq">FAQ section</a> on the homepage — many common questions are already answered there.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="/" class="brand" style="font-size:14px;">
+        <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shield-grad2" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#shield-grad2)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        SafePass
+      </a>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+</footer>
+
+<script src="/js/pageTransitions.js"></script>
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const alert = document.getElementById('contact-alert');
+    const btn = this.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    // Simulate send — replace with a real API call when a backend endpoint exists
+    setTimeout(() => {
+      alert.textContent = "Message sent! We'll get back to you within one business day.";
+      alert.className = 'form-alert show success';
+      this.reset();
+      btn.disabled = false;
+      btn.textContent = 'Send message';
+    }, 900);
+  });
+</script>
+</body>
+</html>

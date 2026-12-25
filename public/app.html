@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your files — SafePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css" />
+<link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+
+<!-- Mobile nav bar (hidden on desktop via JS) -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="/" class="mobile-nav-brand">
+    <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mg" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#mg)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    SafePass
+  </a>
+  <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Open menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</div>
+
+<!-- Mobile drawer overlay -->
+<div class="mobile-drawer-overlay" id="mobile-drawer-overlay"></div>
+
+<!-- Mobile drawer -->
+<div class="mobile-drawer" id="mobile-drawer">
+  <div class="mobile-drawer-header">
+    <a href="/" class="mobile-drawer-brand">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dg" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#dg)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SafePass
+    </a>
+    <button class="mobile-drawer-close" id="mobile-drawer-close">&times;</button>
+  </div>
+  <div class="mobile-drawer-label">Providers</div>
+  <button class="mobile-drawer-btn active" data-drawer-provider="">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/></svg>
+    All files
+  </button>
+  <button class="mobile-drawer-btn" data-drawer-provider="google" id="drawer-google" style="display:none;">
+    <span class="logo" id="drawer-logo-google" style="width:18px;height:18px;flex-shrink:0;display:flex;"></span>Google Drive
+  </button>
+  <button class="mobile-drawer-btn" data-drawer-provider="dropbox" id="drawer-dropbox" style="display:none;">
+    <span class="logo" id="drawer-logo-dropbox" style="width:18px;height:18px;flex-shrink:0;display:flex;"></span>Dropbox
+  </button>
+  <button class="mobile-drawer-btn" data-drawer-provider="pcloud" id="drawer-pcloud" style="display:none;">
+    <span class="logo" id="drawer-logo-pcloud" style="width:18px;height:18px;flex-shrink:0;display:flex;"></span>pCloud
+  </button>
+  <hr class="mobile-drawer-divider">
+  <div class="mobile-drawer-label">Actions</div>
+  <a href="/settings" class="mobile-drawer-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.8"/></svg>
+    Settings
+  </a>
+  <button class="mobile-drawer-btn mobile-drawer-signout" id="drawer-signout-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    Sign out
+  </button>
+</div>
+
+<div class="app-shell">
+
+  <aside class="app-sidebar">
+    <a href="/" class="brand"><svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shield-grad" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#shield-grad)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SafePass</a>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Providers</div>
+      <ul class="provider-filter" id="provider-filter">
+        <li><button class="active" data-provider=""><span class="filter-label">All files</span><span class="count" id="count-all">–</span></button></li>
+        <li><button data-provider="google"><span class="filter-label"><span class="logo" id="logo-google"></span>Google Drive</span><span class="count" id="count-google">–</span></button></li>
+        <li><button data-provider="dropbox"><span class="filter-label"><span class="logo" id="logo-dropbox"></span>Dropbox</span><span class="count" id="count-dropbox">–</span></button></li>
+        <li><button data-provider="pcloud"><span class="filter-label"><span class="logo" id="logo-pcloud"></span>pCloud</span><span class="count" id="count-pcloud">–</span></button></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div class="app-topbar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" id="search-input" placeholder="Search files by name…" />
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn topbar-btn--upload" id="topbar-upload-btn" title="Choose a file">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Upload</span>
+        </button>
+        <a href="/settings" class="topbar-btn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Settings</span>
+        </a>
+        <button class="topbar-btn topbar-btn--signout" id="topbar-signout-btn" title="Sign out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="16 17 21 12 16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </div>
+
+    <input type="file" id="file-input" style="display:none;" />
+    <div class="progress-row" id="progress-row" style="display:none;"></div>
+
+    <div id="file-list-wrap">      <nav id="breadcrumb" class="breadcrumb" style="display:none;" aria-label="Folder navigation"></nav>
+      <table class="file-table" id="file-table" style="display:none;">
+        <thead>
+          <tr><th>Name</th><th>Provider</th><th>Size</th><th>Modified</th><th></th></tr>
+        </thead>
+        <tbody id="file-table-body"></tbody>
+      </table>
+      <div class="empty-state" id="empty-state">
+        <h3>Loading your files…</h3>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Full-page drop overlay -->
+<div id="drop-overlay" class="drop-overlay" aria-hidden="true">
+  <div class="drop-overlay-inner">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <p>Drop to upload</p>
+  </div>
+</div>
+
+<!-- Provider picker modal -->
+<div id="upload-modal" class="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" style="display:none;">
+  <div class="upload-modal-backdrop"></div>
+  <div class="upload-modal-box">
+    <div class="upload-modal-header">
+      <h2 id="upload-modal-title">Upload to…</h2>
+      <button class="upload-modal-close" id="upload-modal-close" aria-label="Cancel">&times;</button>
+    </div>
+    <p class="upload-modal-filename" id="upload-modal-filename"></p>
+    <div class="upload-modal-providers" id="upload-modal-providers"></div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/providerLogos.js"></script>
+<script>
+  ['google', 'dropbox', 'pcloud'].forEach((p) => {
+    const el = document.getElementById(`logo-${p}`);
+    if (el) el.innerHTML = PROVIDER_LOGOS[p];
+  });
+  ['google', 'dropbox', 'pcloud'].forEach((p) => {
+    const el = document.getElementById(`drawer-logo-${p}`);
+    if (el) el.innerHTML = PROVIDER_LOGOS[p];
+  });
+</script>
+<script src="/js/app.js"></script>
+<script>
+  const drawer = document.getElementById('mobile-drawer');
+  const overlay = document.getElementById('mobile-drawer-overlay');
+
+  function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+  document.getElementById('mobile-hamburger').addEventListener('click', () => {
+    drawer.classList.add('open'); overlay.classList.add('open');
+  });
+  document.getElementById('mobile-drawer-close').addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  drawer.querySelectorAll('[data-drawer-provider]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      drawer.querySelectorAll('[data-drawer-provider]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.getAttribute('data-drawer-provider');
+      document.querySelectorAll('#provider-filter button').forEach(b => b.classList.remove('active'));
+      const sidebarBtn = document.querySelector(`#provider-filter button[data-provider="${p}"]`);
+      if (sidebarBtn) sidebarBtn.classList.add('active');
+      currentProvider = p;
+      folderStack = [];
+      loadFiles();
+      closeDrawer();
+    });
+  });
+
+  function syncDrawerProviders() {
+    ['google', 'dropbox', 'pcloud'].forEach(p => {
+      const btn = document.getElementById(`drawer-${p}`);
+      if (btn) btn.style.display = connectedProviders.includes(p) ? 'flex' : 'none';
+    });
+  }
+  document.addEventListener('providersUpdated', syncDrawerProviders);
+
+  document.getElementById('drawer-signout-btn').addEventListener('click', async () => {
+    try { sessionStorage.clear(); } catch {}
+    await api.post('/api/auth/signout', {});
+    window.location.href = '/signin';
+  });
+</script>
+<script src="/js/pageTransitions.js"></script>
+</body>
+</html>

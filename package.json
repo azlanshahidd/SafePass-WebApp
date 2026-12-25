@@ -1,0 +1,30 @@
+{
+  "name": "secure-cloud-platform",
+  "version": "1.0.0",
+  "description": "Secure multi-cloud file access platform (Google Drive, OneDrive, Dropbox, pCloud) with OTP + trusted-device login.",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "migrate": "node server/db/migrate.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.5",
+    "express-rate-limit": "^7.4.0",
+    "googleapis": "^140.0.1",
+    "@azure/msal-node": "^2.13.1",
+    "dropbox": "^10.34.0",
+    "multer": "^1.4.5-lts.1",
+    "node-fetch": "^2.7.0",
+    "uuid": "^9.0.1",
+    "helmet": "^7.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

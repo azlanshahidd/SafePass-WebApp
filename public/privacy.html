@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — SafePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/main.css" />
+<style>
+  .legal-wrap { max-width: 740px; margin: 0 auto; padding: var(--sp-9) var(--sp-6) var(--sp-10); }
+  .legal-wrap h1 { font-size: clamp(28px, 4vw, 42px); margin-bottom: var(--sp-2); }
+  .legal-meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); margin-bottom: var(--sp-8); }
+  .legal-wrap h2 { font-size: 18px; font-weight: 700; margin-top: var(--sp-7); margin-bottom: var(--sp-3); color: var(--text); }
+  .legal-wrap p { font-size: 15px; line-height: 1.75; color: var(--text-dim); margin-bottom: var(--sp-4); }
+  .legal-wrap ul { padding-left: var(--sp-5); margin-bottom: var(--sp-4); }
+  .legal-wrap ul li { font-size: 15px; line-height: 1.75; color: var(--text-dim); margin-bottom: var(--sp-2); }
+  .legal-divider { border: none; border-top: 1px solid var(--line); margin: var(--sp-7) 0; }
+  .legal-highlight {
+    background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-md);
+    padding: var(--sp-5) var(--sp-6); margin-bottom: var(--sp-6);
+    font-size: 15px; color: var(--text-dim); line-height: 1.75;
+  }
+  .legal-highlight strong { color: var(--text); }
+</style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shield-grad" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#shield-grad)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SafePass
+    </a>
+  </div>
+</nav>
+
+<div class="legal-wrap">
+  <h1>Privacy Policy</h1>
+  <p class="legal-meta">Last updated: August 1, 2026</p>
+
+  <div class="legal-highlight">
+    <strong>The short version:</strong> SafePass connects to your existing cloud storage accounts. We never store your files on our servers. We only hold the credentials needed to access those accounts on your behalf, and we protect them with industry-standard encryption.
+  </div>
+
+  <h2>1. Who we are</h2>
+  <p>SafePass ("we", "us", or "our") is a cloud file management platform that lets you browse, upload, and download files across multiple storage providers — Google Drive, Dropbox, and pCloud — through a single interface. Our registered address is on file with the relevant authorities.</p>
+
+  <h2>2. What information we collect</h2>
+  <p>We collect only what we need to provide and improve the service:</p>
+  <ul>
+    <li><strong>Account information</strong> — your email address and a hashed copy of your password when you register.</li>
+    <li><strong>OAuth tokens</strong> — encrypted refresh tokens issued by each storage provider when you connect an account. These are stored with AES-256-GCM encryption at rest and used solely to retrieve or upload your files on request.</li>
+    <li><strong>Security events</strong> — records of sign-ins, trusted-device additions, password changes, and provider connections. These are kept to help you audit your account and detect unauthorized access.</li>
+    <li><strong>Trusted device identifiers</strong> — a browser-specific token stored for up to 30 days if you opt in to skip the one-time code on a recognized device.</li>
+    <li><strong>Usage data</strong> — basic server logs (IP address, request path, timestamp) retained for up to 90 days for security and debugging purposes.</li>
+  </ul>
+
+  <h2>3. What we do not collect</h2>
+  <ul>
+    <li>We do not store copies of your files. Files flow directly between your browser and the storage provider's API.</li>
+    <li>We do not sell, rent, or trade your personal information to third parties.</li>
+    <li>We do not use third-party advertising networks or sell data for advertising purposes.</li>
+    <li>We do not use tracking pixels or cross-site cookies.</li>
+  </ul>
+
+  <h2>4. How we use your information</h2>
+  <p>The information we hold is used exclusively to:</p>
+  <ul>
+    <li>Authenticate you and keep your session secure.</li>
+    <li>Connect to your storage providers on your behalf when you request file operations.</li>
+    <li>Send one-time verification codes to your email address during sign-in.</li>
+    <li>Show you a security log of recent activity on your account.</li>
+    <li>Diagnose and fix technical issues.</li>
+  </ul>
+
+  <h2>5. How we protect your data</h2>
+  <p>Security is core to what SafePass does. Specific measures include:</p>
+  <ul>
+    <li>All traffic between your browser and our servers is encrypted over HTTPS/TLS.</li>
+    <li>OAuth refresh tokens are encrypted at rest using AES-256-GCM with unique initialization vectors per record.</li>
+    <li>Passwords are hashed using bcrypt with a work factor suitable for current hardware.</li>
+    <li>One-time codes expire within 10 minutes and are single-use.</li>
+    <li>Trusted-device tokens are cryptographically signed and expire after 30 days.</li>
+  </ul>
+
+  <h2>6. Third-party storage providers</h2>
+  <p>When you connect Google Drive, Dropbox, or pCloud, you authorize SafePass to act on your behalf using OAuth 2.0. Each provider has its own privacy policy that governs how your data is handled within their platform. We encourage you to review those policies:</p>
+  <ul>
+    <li>Google — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--accent-bright);">policies.google.com/privacy</a></li>
+    <li>Dropbox — <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener" style="color:var(--accent-bright);">dropbox.com/privacy</a></li>
+    <li>pCloud — <a href="https://www.pcloud.com/privacy_policy.html" target="_blank" rel="noopener" style="color:var(--accent-bright);">pcloud.com/privacy_policy</a></li>
+  </ul>
+  <p>You can revoke SafePass's access to any provider at any time from the Settings page, or directly from that provider's security settings.</p>
+
+  <h2>7. Data retention</h2>
+  <p>We retain your account data for as long as your account is active. If you delete your account, your email, hashed password, and all stored OAuth tokens are permanently deleted within 30 days. Security log entries are retained for 12 months before automatic deletion. Server logs are retained for 90 days.</p>
+
+  <h2>8. Your rights</h2>
+  <p>Depending on your jurisdiction you may have the right to access, correct, export, or delete the personal data we hold about you. To exercise any of these rights, contact us at the address below. We will respond within 30 days.</p>
+
+  <h2>9. Cookies</h2>
+  <p>SafePass uses a single, strictly necessary session cookie to keep you signed in. We do not use analytics cookies, advertising cookies, or any third-party tracking cookies. No cookie consent banner is shown because we use no non-essential cookies.</p>
+
+  <h2>10. Children's privacy</h2>
+  <p>SafePass is not directed at children under 13. We do not knowingly collect personal information from anyone under 13. If you believe a child has provided us with personal information, please contact us and we will delete it promptly.</p>
+
+  <h2>11. Changes to this policy</h2>
+  <p>We may update this policy from time to time. When we do, we will update the "last updated" date at the top of this page. If changes are material, we will notify you by email. Continued use of SafePass after changes take effect constitutes acceptance of the revised policy.</p>
+
+  <hr class="legal-divider" />
+
+  <h2>Contact us</h2>
+  <p>If you have questions about this Privacy Policy or how we handle your data, please reach out:</p>
+  <ul>
+    <li>Email: <a href="mailto:privacy@SafePass.app" style="color:var(--accent-bright);">privacy@SafePass.app</a></li>
+    <li>Contact form: <a href="/contact" style="color:var(--accent-bright);">SafePass.app/contact</a></li>
+  </ul>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="/" class="brand" style="font-size:14px;">
+        <svg class="brand-mark" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="shield-grad2" x1="4" y1="2" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f7bff"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M15 3L5 7v7c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V7L15 3z" fill="url(#shield-grad2)"/><path d="M11 15l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        SafePass
+      </a>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+</footer>
+
+<script src="/js/pageTransitions.js"></script>
+</body>
+</html>
