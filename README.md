@@ -404,7 +404,7 @@ You are free to use, share, and adapt this code for any purpose, including comme
 **Required credit format:**
 
 ```
-SafePass by AzLaN — https://github.com/YOUR_USERNAME/secure-cloud-platform
+SafePass by AzLaN — https://github.com/azlanshahidd/SafePass-WebApp
 ```
 
 This credit must appear in a visible place in your project (README, about page, footer, or similar). See the full license text at [creativecommons.org/licenses/by/4.0](https://creativecommons.org/licenses/by/4.0/).
@@ -413,9 +413,10 @@ This credit must appear in a visible place in your project (README, about page, 
 
 ## Credits
 
-Built and designed by **AzLaN**.
+Built and designed by **AzLaN (https://github.com/azlanshahidd/)**.
 
 - 3D globe animation powered by [Three.js](https://threejs.org)
 - Typography: [Inter](https://rsms.se/inter/) and [IBM Plex Mono](https://www.ibm.com/plex/) via Google Fonts
 - Step card numbering: [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) via Google Fonts
 - OAuth integrations: [Google APIs Node.js Client](https://github.com/googleapis/google-api-nodejs-client), [Dropbox JavaScript SDK](https://github.com/dropbox/dropbox-sdk-js), pCloud REST API
+                
