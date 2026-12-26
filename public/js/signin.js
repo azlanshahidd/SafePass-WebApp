@@ -33,7 +33,7 @@ passwordForm.addEventListener('submit', async (e) => {
       tumblers[0].focus();
       startResendCooldown(60);
     } else {
-      window.location.href = '/app';
+      window.location.href = '/app.html';
     }
   } catch (err) {
     showAlert(alertPassword, err.message, 'error');
@@ -76,7 +76,7 @@ otpForm.addEventListener('submit', async (e) => {
       code,
       trustDevice: document.getElementById('trust-device').checked,
     });
-    window.location.href = '/app';
+    window.location.href = '/app.html';
   } catch (err) {
     // Always show an explicit error — never a blank/empty success state.
     showAlert(alertOtp, err.message, 'error');

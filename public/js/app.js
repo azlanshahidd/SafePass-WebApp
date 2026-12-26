@@ -29,11 +29,7 @@ async function requireSession() {
   try {
     await api.get('/api/auth/me');
   } catch {
-    window.location.href = '/signin';
-  }
-}
-
-function formatSize(bytes) {
+    window.location.href = '/signin.html';function formatSize(bytes) {
   if (bytes === null || bytes === undefined) return '—';
   if (bytes < 1024) return `${bytes} B`;
   const units = ['KB', 'MB', 'GB', 'TB'];
@@ -338,7 +334,7 @@ document.getElementById('topbar-signout-btn').addEventListener('click', async (e
   e.preventDefault();
   try { sessionStorage.clear(); } catch {}
   await api.post('/api/auth/signout', {});
-  window.location.href = '/signin';
+  window.location.href = '/signin.html';
 });
 
 (async function init() {

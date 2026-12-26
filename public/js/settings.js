@@ -21,7 +21,7 @@ const PANELS = {
 const loaded = new Set();
 
 async function requireSession() {
-  try { await api.get('/api/auth/me'); } catch { window.location.href = '/signin'; }
+  try { await api.get('/api/auth/me'); } catch { window.location.href = '/signin.html'; }
 }
 
 // --- Panel switching ---
@@ -239,7 +239,7 @@ document.querySelectorAll('.eye-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       try { sessionStorage.clear(); } catch {}
       await api.post('/api/auth/signout', {});
-      window.location.href = '/signin';
+      window.location.href = '/signin.html';
     });
   });
 })();
